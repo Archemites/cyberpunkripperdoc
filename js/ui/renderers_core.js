@@ -100,7 +100,7 @@
       var isSel = char.method === m.id;
       var sel = isSel ? ' selected' : '';
       return '<div class="card selectable-card method-card' + sel + '" role="button" tabindex="0" aria-pressed="' + (isSel ? 'true' : 'false') + '" data-action="set-method" data-method="' + m.id + '">' +
-        '<h3 class="method-card-title">' + esc(m.title) + '</h3>' +
+        '<h3 class="method-card-title" data-text="' + esc(m.title) + '">' + esc(m.title) + '</h3>' +
       '</div>';
     }).join('');
 
@@ -369,6 +369,11 @@
     runGlitchOverlay(slot, panel, titleSelector, false);
   }
 
+  // card de método/classe que entra pelas setas
+  function glitchRevealPick(card) {
+    runGlitchOverlay(card, card, '.method-card-title, .role-list-name', true);
+  }
+
   function glitchRevealRole(slot) {
     glitchRevealPanel(slot, ':scope > .role-detail-panel', '.role-detail-name');
   }
@@ -464,7 +469,7 @@
       var isSel = r.id === char.role;
       var sel = isSel ? ' selected' : '';
       return '<div class="card selectable-card role-list-item' + sel + '" role="button" tabindex="0" aria-pressed="' + (isSel ? 'true' : 'false') + '" data-action="set-role" data-role="' + r.id + '">' +
-        '<span class="role-list-name">' + esc(r.name) + '</span>' +
+        '<span class="role-list-name" data-text="' + esc(r.name) + '">' + esc(r.name) + '</span>' +
       '</div>';
     }).join('');
 
@@ -887,6 +892,7 @@
   window.CPR.UI.renderStepMethod = renderStepMethod;
   window.CPR.UI.renderRoleDetail = renderRoleDetail;
   window.CPR.UI.glitchRevealRole = glitchRevealRole;
+  window.CPR.UI.glitchRevealPick = glitchRevealPick;
   window.CPR.UI.glitchRevealMethod = glitchRevealMethod;
   window.CPR.UI.glitchRevealTier = glitchRevealTier;
   window.CPR.UI.glitchRevealCyberdeck = glitchRevealCyberdeck;

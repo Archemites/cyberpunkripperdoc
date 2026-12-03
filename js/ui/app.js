@@ -546,12 +546,18 @@
     }
 
     if (act === 'cycle-pick') {
-      var picks = Array.prototype.slice.call(btn.parentNode.querySelectorAll('.selectable-card, .skill-subtab'));
+      // as cópias que o glitch cria dentro de .rg-overlay não contam
+      var picks = Array.prototype.filter.call(btn.parentNode.querySelectorAll('.selectable-card, .skill-subtab'), function (c) { return !c.closest('.rg-overlay'); });
       var at = picks.findIndex(function (c) { return c.matches('.selected, .active'); });
       var step = Number(btn.getAttribute('data-delta'));
       cycleDir = step; // ao dar a volta, a roda continua deslizando para o lado da seta
-      picks[(at + step + picks.length) % picks.length].click();
+      var next = picks[(at + step + picks.length) % picks.length];
+      next.click();
       cycleDir = 0;
+      if (next.classList.contains('selectable-card')) {
+        U.stopGlitchPanel(next.parentNode); // glitch de entrada da tela ainda em curso
+        U.glitchRevealPick(next);
+      }
       return;
     }
     if (act === 'set-method') {
