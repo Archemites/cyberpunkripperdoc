@@ -1,0 +1,6 @@
+# Livros com direitos autorais
+*.pdf
+
+# Configuracao local do Claude
+.claude/settings.local.json
+graphify-out/

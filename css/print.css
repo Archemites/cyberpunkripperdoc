@@ -1,0 +1,87 @@
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  body, body.crt-enabled::after {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  body.crt-enabled::after {
+    display: none !important;
+  }
+
+  .hud-header,
+  .step-rail,
+  .stage-header,
+  .stage-nav-footer,
+  .sheet-toolbar,
+  .drawer-backdrop,
+  .drawer-panel,
+  .toast-banner,
+  .holo-popover,
+  .no-print {
+    display: none !important;
+  }
+
+  .app-shell {
+    display: block !important;
+  }
+
+  .main-stage {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  .sheet-page {
+    background: #fff !important;
+    color: #111 !important;
+    border: 1.5px solid #111 !important;
+    box-shadow: none !important;
+    padding: 12px !important;
+    margin: 0 0 10px 0 !important;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .sheet-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .sheet-box {
+    background: #fff !important;
+    border: 1px solid #444 !important;
+    color: #111 !important;
+  }
+
+  .sheet-box-title {
+    color: #c4161c !important;
+    border-bottom-color: #c4161c !important;
+  }
+
+  .sheet-page-banner {
+    background: #c4161c !important;
+    color: #fff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .cpr-table th {
+    background: #f0f0f0 !important;
+    color: #111 !important;
+    border-bottom: 1px solid #333 !important;
+  }
+
+  .cpr-table td {
+    color: #111 !important;
+    border-bottom: 1px solid #ccc !important;
+  }
+
+  input, select, textarea {
+    background: transparent !important;
+    color: #111 !important;
+    border-color: #999 !important;
+  }
+}
