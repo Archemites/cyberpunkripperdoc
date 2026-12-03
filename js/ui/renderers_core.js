@@ -58,6 +58,14 @@
     '</div>';
   }
 
+  // lista com setas dos lados (as setas só aparecem no celular, ver mobile.css)
+  function pickCarousel(listHtml, what) {
+    var arrow = function (delta) {
+      return '<button type="button" class="stat-wheel-arrow pick-arrow" data-action="cycle-pick" data-delta="' + delta + '" aria-label="' + (delta < 0 ? 'Anterior: ' : 'Próximo: ') + what + '">' + (delta < 0 ? '&lsaquo;' : '&rsaquo;') + '</button>';
+    };
+    return '<div class="pick-carousel">' + arrow(-1) + listHtml + arrow(1) + '</div>';
+  }
+
   var METHOD_OPTIONS = [
     { id: 'streetrat', tag: 'STREETRAT', title: 'Streetrat (Modelos Prontos)', sub: 'Mais rápido', desc: 'Seus Atributos, Perícias e Equipamentos vêm de modelos prontos da sua Classe. Ideal para jogar rápido.' },
     { id: 'edgerunner', tag: 'EDGERUNNER', title: 'Edgerunner (Rápido e Direto)', sub: 'Equilibrado', desc: 'Você rola 1d10 para cada Atributo na tabela da Classe e distribui 86 pontos nas 20 Perícias dela.' },
@@ -100,7 +108,7 @@
       stepMeta, idx, total,
       'Escolha seu Método',
       'O Cyberpunk RED possui <strong>3 caminhos oficiais</strong> para montar sua ficha. Essa escolha define como você vai gerar seus atributos, perícias e equipamentos nos próximos passos.'
-    ) + '<div class="method-cards-row">' + cards + '</div>' +
+    ) + pickCarousel('<div class="method-cards-row">' + cards + '</div>', 'método') +
     '<div id="method-legend-slot">' + renderMethodLegend(char) + '</div>' +
     '<div id="method-tier-slot">' + renderMethodTierSelect(char) + '</div>';
   }
@@ -466,7 +474,7 @@
       'Sua <strong>Classe</strong> é o que define sua reputação e seu papel em Night City. Todo personagem inicial começa no <strong>Rank 4</strong> da sua Habilidade de Classe exclusiva.'
     ) +
     '<div class="role-split-layout">' +
-      '<div class="role-list">' + listItems + '</div>' +
+      pickCarousel('<div class="role-list">' + listItems + '</div>', 'classe') +
       '<div id="role-detail-slot" class="role-detail-slot">' + renderRoleDetail(char) + '</div>' +
     '</div>';
   }
@@ -586,7 +594,7 @@
       return '<option value="' + esc(text) + '"' + (val === text ? ' selected' : '') + '>' + esc(text) + '</option>';
     }).join('');
     return '<div class="card-inset">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">' +
+      '<div class="select-row-head" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">' +
         '<label class="field-label" style="margin:0;">' + esc(label) + '</label>' +
         '<button class="btn btn-sm" data-action="roll-lp-gen" data-key="' + key + '">1d10</button>' +
       '</div>' +
@@ -717,7 +725,7 @@
       if (f.condition && roleState[f.condition.key] !== f.condition.value) return '';
       var curVal = roleState[f.key] || f.options[0];
       return '<div class="card-inset">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">' +
+        '<div class="select-row-head" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">' +
           '<label class="field-label" style="margin:0;">' + esc(f.label) + '</label>' +
           (f.dice ? '<button class="btn btn-sm" data-action="roll-lp-role" data-key="' + f.key + '">1d' + f.dice + '</button>' : '') +
         '</div>' +
@@ -859,12 +867,12 @@
       'Vida & Humanidade (Derivados)',
       'Seus atributos geram automaticamente seus <strong>Pontos de Vida (PV)</strong>, o limite de <strong>Gravemente Ferido</strong> (-2 em ações), o <strong>Teste de Morte</strong> (igual ao BODY) e sua <strong>Humanidade</strong> (EMP × 10).'
     ) +
-    '<div class="grid-5" style="margin-bottom:16px;">' +
-      '<div class="card-inset"><div class="field-label">Pontos de Vida (PV)</div><div class="mono" style="font-size:24px;font-weight:700;color:var(--red-core);">' + d.maxHP + '</div><div style="font-size:11px;color:var(--ink-muted);">BODY ' + d.effectiveBODY + ' + WILL ' + willVal + '</div></div>' +
-      '<div class="card-inset"><div class="field-label">Gravemente Ferido</div><div class="mono" style="font-size:24px;font-weight:700;color:var(--amber-signal);">' + d.seriouslyWounded + '</div><div style="font-size:11px;color:var(--ink-muted);">-2 em ações abaixo disto</div></div>' +
-      '<div class="card-inset"><div class="field-label">Teste de Morte</div><div class="mono" style="font-size:24px;font-weight:700;">' + d.deathSave + '</div><div style="font-size:11px;color:var(--ink-muted);">Role abaixo no 1d10</div></div>' +
-      '<div class="card-inset"><div class="field-label">Humanidade Base</div><div class="mono" style="font-size:24px;font-weight:700;color:var(--red-core);">' + d.baseHumanity + '</div><div style="font-size:11px;color:var(--ink-muted);">EMP ' + empVal + ' × 10</div></div>' +
-      '<div class="card-inset"><div class="field-label">Esquiva de Balas</div><div class="mono" style="font-size:18px;font-weight:700;color:' + (d.canDodgeBullets ? 'var(--green-ok)' : 'var(--ink-muted)') + ';">' + (d.canDodgeBullets ? 'SIM (REF ' + d.effectiveREF + ')' : 'NÃO (REF ' + d.effectiveREF + ')') + '</div><div style="font-size:11px;color:var(--ink-muted);">Exige REF 8+</div></div>' +
+    '<div class="grid-5 derived-row" style="margin-bottom:16px;">' +
+      '<div class="card-inset"><div class="field-label">Pontos de Vida (PV)</div><div class="mono" style="font-size:24px;font-weight:700;color:var(--red-core);">' + d.maxHP + '</div><div class="derived-note" style="font-size:11px;color:var(--ink-muted);">BODY ' + d.effectiveBODY + ' + WILL ' + willVal + '</div></div>' +
+      '<div class="card-inset"><div class="field-label">Gravemente Ferido</div><div class="mono" style="font-size:24px;font-weight:700;color:var(--amber-signal);">' + d.seriouslyWounded + '</div><div class="derived-note" style="font-size:11px;color:var(--ink-muted);">-2 em ações abaixo disto</div></div>' +
+      '<div class="card-inset"><div class="field-label">Teste de Morte</div><div class="mono" style="font-size:24px;font-weight:700;">' + d.deathSave + '</div><div class="derived-note" style="font-size:11px;color:var(--ink-muted);">Role abaixo no 1d10</div></div>' +
+      '<div class="card-inset"><div class="field-label">Humanidade Base</div><div class="mono" style="font-size:24px;font-weight:700;color:var(--red-core);">' + d.baseHumanity + '</div><div class="derived-note" style="font-size:11px;color:var(--ink-muted);">EMP ' + empVal + ' × 10</div></div>' +
+      '<div class="card-inset"><div class="field-label">Esquiva de Balas</div><div class="mono derived-dodge" style="font-size:18px;font-weight:700;color:' + (d.canDodgeBullets ? 'var(--green-ok)' : 'var(--ink-muted)') + ';">' + (d.canDodgeBullets ? 'SIM (REF ' + d.effectiveREF + ')' : 'NÃO (REF ' + d.effectiveREF + ')') + '</div><div class="derived-note" style="font-size:11px;color:var(--ink-muted);">Exige REF 8+</div></div>' +
     '</div>' +
     '<div class="card" style="margin-bottom:14px;"><h3 style="margin-bottom:10px;">Tabela Oficial de Pontos de Vida — BODY × WILL (Pág. 79)</h3><div style="overflow-x:auto;">' + hpTableHtml + '</div></div>' +
     '<div class="card"><h3 style="margin-bottom:10px;">Tabela Oficial de Humanidade — EMP × 10 (Pág. 80)</h3><div style="overflow-x:auto;">' + empTableHtml + '</div></div>';
@@ -872,6 +880,7 @@
 
   window.CPR.UI.esc = esc;
   window.CPR.UI.stepHead = stepHead;
+  window.CPR.UI.pickCarousel = pickCarousel;
   window.CPR.UI.renderStepWelcome = renderStepWelcome;
   window.CPR.UI.renderMethodLegend = renderMethodLegend;
   window.CPR.UI.renderMethodTierSelect = renderMethodTierSelect;

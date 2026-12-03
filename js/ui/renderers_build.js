@@ -187,13 +187,13 @@
 
     return stepHead(stepMeta, idx, total, 'Perícias', teach, rightHtml) +
       freeRows +
-      '<nav class="skill-subtabs" aria-label="Tipos de perícia">' +
+      window.CPR.UI.pickCarousel('<nav class="skill-subtabs" aria-label="Tipos de perícia">' +
         D.SKILL_CATEGORIES.map(function (c) {
           var active = catFilter === c.id;
           return '<button type="button" class="skill-subtab' + (active ? ' active' : '') + '" aria-pressed="' + (active ? 'true' : 'false') + '" data-action="set-skill-cat" data-cat="' + c.id + '">' + esc(c.name) + '</button>';
         }).join('') +
         '<span class="skill-subtab-ink" aria-hidden="true"></span>' +
-      '</nav>' +
+      '</nav>', 'tipo de perícia') +
       '<div class="skill-decks">' +
         (decks || '<div class="card" style="color:var(--ink-muted);">Nenhuma perícia encontrada.</div>') +
       '</div>';
@@ -657,13 +657,13 @@
   var CREDIT_HTML = '<p class="arsenal-credit">Silhuetas de itens: Lorc, Delapouite e colaboradores • <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a> • <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a></p>';
 
   function renderSubtabs(label, action, attrName, tabs, activeId) {
-    return '<nav class="skill-subtabs" aria-label="' + esc(label) + '">' +
+    return window.CPR.UI.pickCarousel('<nav class="skill-subtabs" aria-label="' + esc(label) + '">' +
       tabs.map(function (t) {
         var active = activeId === t.id;
         return '<button type="button" class="skill-subtab' + (active ? ' active' : '') + '" aria-pressed="' + (active ? 'true' : 'false') + '" data-action="' + action + '" data-' + attrName + '="' + t.id + '">' + esc(t.label) + '</button>';
       }).join('') +
       '<span class="skill-subtab-ink" aria-hidden="true"></span>' +
-    '</nav>';
+    '</nav>', 'categoria');
   }
 
   function stackDecks(decks) {

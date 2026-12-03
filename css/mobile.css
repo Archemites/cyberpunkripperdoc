@@ -1,0 +1,76 @@
+/* ==========================================================================
+   VERSÃO CELULAR — só vale com <html class="is-mobile"> (detectado no index.html)
+   ========================================================================== */
+
+/* setas de método/classe/categorias: no computador a caixa "some" e o layout não muda */
+.pick-carousel { display: contents; }
+.pick-carousel > .pick-arrow { display: none; }
+
+@media screen {
+  /* Barra do topo */
+  html.is-mobile .hud-step-title-btn { font-size: 12px; padding: 6px 8px; }
+
+  /* nada pode alargar a página além da tela */
+  html.is-mobile .zen-shell { padding-left: 14px; padding-right: 14px; }
+  html.is-mobile .zen-stage { min-width: 0; }
+  html.is-mobile .grid-2,
+  html.is-mobile .grid-3,
+  html.is-mobile .role-split-layout { grid-template-columns: minmax(0, 1fr); }
+
+  /* Foto centralizada */
+  html.is-mobile .welcome-id { flex-direction: column; align-items: stretch !important; }
+
+  /* Método e Classe: um por vez, com setas */
+  html.is-mobile .pick-carousel { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  html.is-mobile .pick-carousel > .pick-arrow { display: inline-flex; }
+  html.is-mobile .pick-carousel > .method-cards-row,
+  html.is-mobile .pick-carousel > .role-list {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html.is-mobile .pick-carousel .selectable-card:not(.selected) { display: none; }
+  html.is-mobile .pick-carousel .selectable-card.selected { transform: none; justify-content: center; text-align: center; }
+
+  /* Categorias de perícias, armas e cyberware: uma por vez, com setas */
+  html.is-mobile .pick-carousel > .skill-subtabs { flex: 1; min-width: 0; }
+  html.is-mobile .pick-carousel .skill-subtab:not(.active) { display: none; }
+  html.is-mobile .pick-carousel .skill-subtab { transform: none; }
+
+  /* Drops centralizados */
+  html.is-mobile .field-label { display: block; text-align: center; }
+  html.is-mobile .holo-select-trigger { justify-content: center; text-align: center; padding: 9px 34px; }
+  html.is-mobile .holo-select-trigger-text { white-space: normal; text-align: center; }
+  html.is-mobile .holo-select-trigger-caret { position: absolute; right: 10px; }
+  html.is-mobile .select-row-head { flex-direction: column; justify-content: center !important; gap: 8px; }
+
+  /* Vida & Humanidade: cinco cards pequenos em uma linha */
+  html.is-mobile .derived-row { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  html.is-mobile .derived-row > .card-inset {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    min-width: 0;
+    padding: 6px 2px;
+    text-align: center;
+  }
+  html.is-mobile .derived-row .field-label {
+    margin: 0;
+    font-size: 8px;
+    line-height: 1.2;
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+  }
+  html.is-mobile .derived-row .mono { font-size: 16px !important; line-height: 1.1; }
+  html.is-mobile .derived-row .mono.derived-dodge { font-size: 10px !important; }
+  html.is-mobile .derived-row .derived-note { display: none; }
+
+  /* Rodas (atributos, perícias, armas, cyberware): um item por vez */
+  html.is-mobile .stat-wheel-viewport { -webkit-mask-image: none; mask-image: none; }
+  html.is-mobile .stat-wheel-card,
+  html.is-mobile .stat-wheel-card.weapon-card { width: min(100%, 300px); }
+  html.is-mobile .stat-wheel-card:not(.is-center) { opacity: 0 !important; pointer-events: none; }
+}

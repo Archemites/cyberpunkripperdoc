@@ -10,9 +10,15 @@
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/holo_select.css">
+  <link rel="stylesheet" href="css/mobile.css">
   <link rel="stylesheet" href="css/print.css">
   <script>
     (function () {
+      // celular: pelo user agent, ou tela de toque com o menor lado pequeno
+      var phone = /iPhone|iPod|Windows Phone|Android.*Mobile/i.test(navigator.userAgent) ||
+        (window.matchMedia && window.matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600);
+      if (phone) document.documentElement.classList.add('is-mobile');
+
       try {
         var t = localStorage.getItem('cpr_theme');
         if (t && /^(red|yellow|blue|green|purple)$/.test(t)) {

@@ -8,6 +8,7 @@
   var diceHistory = [];
   var isTransitioning = false;
   var skillDragAt = 0;
+  var cycleDir = 0;
   var uiState = {
     skillCategory: 'Awareness',
     marketTab: 'ranged',
@@ -479,7 +480,7 @@
     renderAll();
     if (sameTab) return;
     placeSkillInk(from);
-    slideSkillDeck(oldDeck, dir);
+    slideSkillDeck(oldDeck, cycleDir || dir);
   }
 
   // Atualiza o card no lugar, sem redesenhar a roda
@@ -544,6 +545,15 @@
       return;
     }
 
+    if (act === 'cycle-pick') {
+      var picks = Array.prototype.slice.call(btn.parentNode.querySelectorAll('.selectable-card, .skill-subtab'));
+      var at = picks.findIndex(function (c) { return c.matches('.selected, .active'); });
+      var step = Number(btn.getAttribute('data-delta'));
+      cycleDir = step; // ao dar a volta, a roda continua deslizando para o lado da seta
+      picks[(at + step + picks.length) % picks.length].click();
+      cycleDir = 0;
+      return;
+    }
     if (act === 'set-method') {
       var newMethod = btn.getAttribute('data-method');
       E.applyRoleAndMethod(activeChar, activeChar.role, newMethod);

@@ -143,6 +143,7 @@
 
     var width = Math.max(rect.width, 240);
     var left = rect.left;
+    if (document.documentElement.classList.contains('is-mobile')) left = Math.max(10, rect.left + (rect.width - width) / 2);
     if (left + width > window.innerWidth - 10) {
       left = Math.max(10, window.innerWidth - width - 10);
     }
