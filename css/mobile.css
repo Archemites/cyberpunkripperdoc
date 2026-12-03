@@ -33,6 +33,11 @@
   html.is-mobile .pick-carousel .selectable-card:not(.selected) { display: none; }
   html.is-mobile .pick-carousel .selectable-card.selected { transform: none; justify-content: center; text-align: center; }
 
+  /* glitch toda vez que um card entra pelas setas: a animação reinicia sozinha
+     quando ele sai de display:none (não depende do JS) */
+  html.is-mobile .pick-carousel .selectable-card.selected { animation: skill-deck-glitch 0.42s steps(1, end); }
+  html.is-mobile .pick-carousel .selectable-card.selected > * { animation: skill-tab-glitch 0.42s steps(1, end); }
+
   /* Categorias de perícias, armas e cyberware: uma por vez, com setas */
   html.is-mobile .pick-carousel > .skill-subtabs { flex: 1; min-width: 0; }
   html.is-mobile .pick-carousel .skill-subtab:not(.active) { display: none; }
